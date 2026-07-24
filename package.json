@@ -1,0 +1,25 @@
+{
+  "name": "real_time_chat",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rajgoutamdev-del/real_time_chat.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/rajgoutamdev-del/real_time_chat/issues"
+  },
+  "homepage": "https://github.com/rajgoutamdev-del/real_time_chat#readme",
+  "dependencies": {
+    "@types/websocket": "^1.0.10",
+    "websocket": "^1.0.35"
+  }
+}
