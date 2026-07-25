@@ -1,6 +1,11 @@
 
-interface Chat {
-    
+type UserId = string;
+
+export interface Chat {
+    userId : UserId;
+    name : string;
+    message : string;
+    upvote : UserId[];
 }
 
 export abstract class Store {
