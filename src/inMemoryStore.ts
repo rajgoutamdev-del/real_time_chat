@@ -1,4 +1,6 @@
-import type { Chat, Store } from "./Store/Store.js";
+import type { Chat, Store, UserId } from "./Store/Store.js";
+
+let globalChatID = 0;
 
 export interface Room  {
     roomId : string;
@@ -12,16 +14,36 @@ export class inMemoryStore implements Store {
     constructor() {
         this.store = new Map<string,Room>();
     }
-    initRoom() {
-
+    initRoom(roomId : string) {
+        this.store.set(roomId , {
+            roomId,
+            chats : []
+        })
     }
-    getChats(room:string, limit: number, offset: number) {
-
+    getChats(roomId:string, limit: number, offset: number) {
+        const room = this.store.get(roomId);
+        if(!room) {
+            return []
+        }
+        return room.chats.reverse().slice(0,offset).slice(-1*limit);
     }
-    addChat(room: string, limit: number, offset : number) {
-
+    addChat(userId: UserId,name : string, roomId: string, message : string) {
+        const room = this.store.get(roomId);
+        if(!room) return;
+        room.chats.push({
+                id : (globalChatID++).toString(),
+                userId,
+                name,
+                message,
+                upvote :[]
+        })
     }
-    upvote(room : string, chatId : string) {
+    upvote(userId : string , roomId : string, chatId : string) {
+        const room = this.store.get(roomId);
+        if(!room) return;
+        
+        const chat = room.chats.find(({id}) => id === chatId);
 
+        chat?.upvote.push(userId);
     }
 }
